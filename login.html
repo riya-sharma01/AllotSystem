@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AllotSys Auth</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="box">
+  <h2 id="title">Sign In</h2>
+
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+
+  <button onclick="submitForm()">Submit</button>
+
+  <p id="toggleText">
+    Don't have an account? 
+    <a href="#" onclick="toggleForm()">Sign Up</a>
+  </p>
+</div>
+
+<script>
+let isLogin = true;
+
+function toggleForm(){
+  isLogin = !isLogin;
+  document.getElementById("title").innerText = isLogin ? "Sign In" : "Sign Up";
+  document.getElementById("toggleText").innerHTML = isLogin 
+    ? `Don't have an account? <a href="#" onclick="toggleForm()">Sign Up</a>`
+    : `Already have an account? <a href="#" onclick="toggleForm()">Sign In</a>`;
+}
+
+function submitForm(){
+  let u = document.getElementById("username").value;
+  let p = document.getElementById("password").value;
+
+  let users = JSON.parse(localStorage.getItem("users")) || {};
+
+  if(isLogin){
+    // LOGIN
+    if(users[u] && users[u] === p){
+      localStorage.setItem("currentUser", u);
+      window.location.href = "dashboard.html";
+    } else {
+      alert("Invalid credentials");
+    }
+  } else {
+    // SIGN UP
+    if(users[u]){
+      alert("User already exists");
+    } else {
+      users[u] = p;
+      localStorage.setItem("users", JSON.stringify(users));
+      alert("Account created! Please login.");
+      toggleForm();
+    }
+  }
+}
+</script>
+
+</body>
+</html>

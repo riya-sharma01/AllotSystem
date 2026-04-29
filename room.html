@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Room Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="nav">
+  <a href="dashboard.html">Dashboard</a>
+</div>
+
+<h2>Room Management</h2>
+
+<h3 id="summary"></h3>
+
+<table>
+<tr>
+  <th>Room</th>
+  <th>Status</th>
+  <th>Occupancy</th>
+  <th>Action</th>
+</tr>
+</table>
+
+<script>
+
+let rooms = JSON.parse(localStorage.getItem("rooms")) || [];
+
+// -------- REMOVE STUDENT --------
+function removeStudent(roomIndex, studentIndex){
+  rooms[roomIndex].students.splice(studentIndex, 1);
+  localStorage.setItem("rooms", JSON.stringify(rooms));
+  refreshTable();
+}
+
+// -------- ADD ROW --------
+function addRow(room, index){
+  let table = document.querySelector("table");
+  let row = table.insertRow();
+
+  row.insertCell(0).innerText = room.roomNo;
+
+  let status = "Vacant";
+  if(room.students.length === 1) status = "Partial (1/2)";
+  if(room.students.length === 2) status = "Full (2/2)";
+
+  row.insertCell(1).innerText = status;
+
+  let occ = "";
+  if(room.students.length === 0){
+    occ = "Bed A: Empty | Bed B: Empty";
+  }
+  else if(room.students.length === 1){
+    occ = `Bed A: ${room.students[0]} | Bed B: Empty`;
+  }
+  else{
+    occ = `Bed A: ${room.students[0]} | Bed B: ${room.students[1]}`;
+  }
+
+  row.insertCell(2).innerText = occ;
+
+  let action = row.insertCell(3);
+
+  room.students.forEach((stu, i) => {
+    let btn = document.createElement("button");
+    btn.innerText = "Remove " + stu;
+    btn.onclick = () => removeStudent(index, i);
+    action.appendChild(btn);
+  });
+}
+
+// -------- REFRESH TABLE --------
+function refreshTable(){
+  let table = document.querySelector("table");
+
+  table.innerHTML = `
+    <tr>
+      <th>Room</th>
+      <th>Status</th>
+      <th>Occupancy</th>
+      <th>Action</th>
+    </tr>
+  `;
+
+  let vacant = 0;
+
+  rooms.forEach((room, i) => {
+    if(room.students.length < 2) vacant++;
+    addRow(room, i);
+  });
+
+  document.getElementById("summary").innerText =
+    "Vacant Rooms: " + vacant;
+}
+
+refreshTable();
+
+</script>
+
+</body>
+</html>

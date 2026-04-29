@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="nav">
+  <a href="student.html">Student</a>
+  <a href="room.html">Rooms</a>
+  <a href="payment.html">Payment</a>
+  <a href="complaint.html">Complaint</a>
+  <a href="#" onclick="logout()">Logout</a>
+</div>
+
+<h2 id="welcome"></h2>
+
+<script>
+let user = localStorage.getItem("currentUser");
+
+if(!user){
+  // not logged in → go back
+  window.location.href = "login.html";
+}
+
+document.getElementById("welcome").innerText =
+  "Welcome, " + user + " to AllotSys";
+
+function logout(){
+  localStorage.removeItem("currentUser");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>

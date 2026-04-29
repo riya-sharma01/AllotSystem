@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Payments</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="nav">
+  <a href="dashboard.html">Dashboard</a>
+</div>
+
+<h2>Payments</h2>
+
+<input id="name" placeholder="Name">
+<input id="amount" placeholder="Amount">
+
+<button onclick="addPay()">Add</button>
+
+<table>
+<tr><th>Name</th><th>Amount</th></tr>
+</table>
+
+<script>
+function addPay(){
+  let row = document.querySelector("table").insertRow();
+  row.insertCell(0).innerText = document.getElementById("name").value;
+  row.insertCell(1).innerText = document.getElementById("amount").value;
+}
+</script>
+
+</body>
+</html>
